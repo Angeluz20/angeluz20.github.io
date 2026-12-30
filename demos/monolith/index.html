@@ -19,6 +19,7 @@
   </header>
   <h1>Monolith TV</h1>
   <p class="note" data-t="intro"></p>
+  <div class="room">
   <div class="tv" id="tv">
     <div class="glow" id="glow"></div>
     <div class="top">
@@ -30,16 +31,36 @@
     <div class="grid" id="grid"></div>
     <p class="hint" id="hint"></p>
     <aside class="panel" id="panel" hidden></aside>
+    <div class="osd" id="osd" hidden></div>
+    <div class="off" id="off" hidden></div>
   </div>
-  <div class="remote" aria-label="remote">
-    <button type="button" data-key="ArrowUp" class="up">▲</button>
-    <button type="button" data-key="ArrowLeft" class="left">◀</button>
-    <button type="button" data-key="Enter" class="ok">OK</button>
-    <button type="button" data-key="ArrowRight" class="right">▶</button>
-    <button type="button" data-key="ArrowDown" class="down">▼</button>
-    <button type="button" data-key="Escape" class="extra" data-t="backKey"></button>
-    <button type="button" data-key="Move" class="extra" data-t="move"></button>
-    <button type="button" data-key="Home" class="extra" data-t="home"></button>
+  <div class="remote" role="group" data-label="remote">
+    <span class="led" id="led"></span>
+    <button type="button" data-key="Power" data-label="power" class="power">⏻</button>
+    <div class="row">
+      <button type="button" data-key="Inputs" data-label="inputs">⇥</button>
+      <button type="button" data-key="Move" data-label="move">⇄</button>
+      <button type="button" data-key="Settings" data-label="settings">⚙</button>
+    </div>
+    <div class="dpad">
+      <button type="button" data-key="ArrowUp" data-label="upKey" class="up">▲</button>
+      <button type="button" data-key="ArrowLeft" data-label="leftKey" class="left">◀</button>
+      <button type="button" data-key="Enter" class="ok">OK</button>
+      <button type="button" data-key="ArrowRight" data-label="rightKey" class="right">▶</button>
+      <button type="button" data-key="ArrowDown" data-label="downKey" class="down">▼</button>
+    </div>
+    <div class="row">
+      <button type="button" data-key="Escape" data-label="backKey">↩</button>
+      <button type="button" data-key="Home" data-label="home">⌂</button>
+      <button type="button" data-key="Mute" data-label="mute">🔇</button>
+    </div>
+    <div class="rocker">
+      <button type="button" data-key="VolumeUp" data-label="volumeUp">+</button>
+      <span>VOL</span>
+      <button type="button" data-key="VolumeDown" data-label="volumeDown">−</button>
+    </div>
+    <span class="maker">MONOLITH</span>
+  </div>
   </div>
   <p class="note" data-t="help"></p>
 </main>
