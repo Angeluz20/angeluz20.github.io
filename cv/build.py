@@ -63,6 +63,7 @@ PT = dict(
         ('exploratory-charter', 'testes exploratórios com envio de bugs ao Azure DevOps ou Jira (React, JavaScript).'),
         ('TaskPlus', 'board de tarefas (Next.js, Firebase).'),
     ],
+    postgrad=('Pós-graduação em Desenvolvimento Full Stack', 'PUC Minas', 'em andamento'),
     degree=('Bacharelado em Ciência da Computação', 'UNINORTE, Manaus', '2020 – 2024'),
 )
 
@@ -95,6 +96,7 @@ EN = dict(
         ('exploratory-charter', 'exploratory testing that sends bugs to Azure DevOps or Jira (React, JavaScript).'),
         ('TaskPlus', 'task board (Next.js, Firebase).'),
     ],
+    postgrad=('Postgraduate program in Full Stack Development', 'PUC Minas', 'in progress'),
     degree=("Bachelor's degree in Computer Science", 'UNINORTE, Manaus', '2020 – 2024'),
 )
 
@@ -117,8 +119,9 @@ def html(d):
         if items:
             out.append('<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>')
     out.append(f'<h2>{h[3]}</h2><ul>' + ''.join(f'<li><b>{link(f"{GH}/{n}", n)}</b>: {t}</li>' for n, t in d['projects']) + '</ul>')
-    degree, school, years = d['degree']
-    out.append(f'<h2>{h[4]}</h2><h3>{degree} | {years}</h3><p class="meta">{school}</p>')
+    out.append(f'<h2>{h[4]}</h2>')
+    for degree, school, years in (d['postgrad'], d['degree']):
+        out.append(f'<h3>{degree} | {years}</h3><p class="meta">{school}</p>')
     out.append(f'<h2>{h[5]}</h2><ul>' + ''.join(f'<li>{link(u, n)}</li>' for n, u in CERTS) + '</ul>')
     return ''.join(out)
 
