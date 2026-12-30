@@ -95,6 +95,8 @@ export interface FeaturedRepo {
 
 export const featuredRepos: FeaturedRepo[] = [
   { name: 'exploratory-charter', description: 'Ferramenta de testes exploratórios: planeje, registre achados e envie bugs ao Azure DevOps ou Jira.', language: 'JavaScript', updated: 'dez. de 2026', highlight: true, demo: 'https://angeluz20.github.io/exploratory-charter/?demo=1' },
+  { name: 'Mostra', description: 'Envie vídeos do celular para a Android TV pela rede local, sem conta e sem nuvem, com pareamento por QR Code.', language: 'Kotlin', updated: 'dez. de 2026' },
+  { name: 'MonolithTV', description: 'Launcher minimalista para Android TV, leve e navegável por controle remoto.', language: 'Kotlin', updated: 'dez. de 2026' },
   { name: 'TaskPlus', description: 'Board de tarefas com Next.js e Firebase.', language: 'TypeScript', updated: 'nov. de 2023' },
   { name: 'Ignite-teams', description: 'App React Native da trilha Ignite (Rocketseat).', language: 'TypeScript', updated: 'jun. de 2023' },
   { name: 'CompassFlix', description: 'Projeto de filmes feito em equipe na Compass.', language: null, updated: 'set. de 2022' },
@@ -107,6 +109,8 @@ const poster = (file: string) => `${import.meta.env.BASE_URL}posters/${file}`
 
 export const repoPosters: Record<string, string> = {
   'exploratory-charter': poster('exploratory-charter-demo.jpg'),
+  Mostra: poster('mostra.jpg'),
+  MonolithTV: poster('monolith-tv.jpg'),
   TaskPlus: poster('taskplus.jpg'),
   'Ignite-teams': poster('ignite-teams.jpg'),
   CompassFlix: poster('compassflix.jpg'),

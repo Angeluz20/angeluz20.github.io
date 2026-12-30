@@ -109,6 +109,8 @@ const skillAreas: Record<SkillCategory, { title: string; text: string }> = {
 
 const repos: Record<string, { description: string; updated: string }> = {
   'exploratory-charter': { description: 'Exploratory testing tool: plan sessions, log findings and send bugs to Azure DevOps or Jira.', updated: 'Dec 2026' },
+  Mostra: { description: 'Send videos from your phone to Android TV over the local network, no account or cloud, paired by QR code.', updated: 'Dec 2026' },
+  MonolithTV: { description: 'Minimalist, lightweight Android TV launcher built for remote-control navigation.', updated: 'Dec 2026' },
   TaskPlus: { description: 'Task board with Next.js and Firebase.', updated: 'Nov 2023' },
   'Ignite-teams': { description: "React Native app from Rocketseat's Ignite track.", updated: 'Jun 2023' },
   CompassFlix: { description: 'Movie project built in a team at Compass.', updated: 'Sep 2022' },
