@@ -3785,3 +3785,6 @@ html { scroll-behavior: smooth; }
 .hero2__certs a { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 3px; font-size: 11.5px; font-weight: 650; color: var(--accent); text-decoration: none; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .hero2__certs a:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 color-mix(in srgb, var(--accent) 35%, transparent); }
 @media (max-width: 900px) { .hero2__stack, .hero2__certs { grid-column: 1 / -1; } }
+
+/* fundo branco para os logos continuarem visíveis no tema escuro */
+.timeline__logo { box-sizing: border-box; width: 20px; height: 20px; margin-right: 7px; padding: 2px; border-radius: 5px; background: #fff; border: 1px solid var(--line); object-fit: contain; vertical-align: -5px; }

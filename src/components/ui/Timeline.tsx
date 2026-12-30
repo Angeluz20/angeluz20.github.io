@@ -8,7 +8,10 @@ export function Timeline({ items }: { items: ExperienceItem[] }) {
         <li key={item.period + item.title}>
           <span className="timeline__year">{item.period}</span>
           <strong className="timeline__title">{item.title}</strong>
-          <span className="timeline__place">{item.place}</span>
+          <span className="timeline__place">
+            {item.logo && <img className="timeline__logo" src={item.logo} alt="" width={20} height={20} loading="lazy" />}
+            {item.place}
+          </span>
           <span className="timeline__text">{item.text}</span>
           {item.tags && (
             <ul className="timeline__tags">

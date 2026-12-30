@@ -28,7 +28,7 @@ const formspreeId = 'mwlbpldw'
 export const profile = {
   name: 'Estêvão Angeluz',
   fullName: 'Estêvão Angeluz Souza da Silva',
-  education: 'Ciência da Computação · UNINORTE (2020–2024)',
+  education: 'Ciência da Computação · UNINORTE (2021–2025)',
   lattes: 'http://lattes.cnpq.br/9949154439909250',
   role: 'Desenvolvedor Full Stack',
   scope: 'Web, Mobile, Smart TV & Sistemas',
@@ -314,6 +314,8 @@ export interface ExperienceItem {
 
   place: string
 
+  logo?: string
+
   text: string
 
   tags?: string[]
@@ -345,27 +347,44 @@ export const story: StoryStep[] = [
     text: 'Da interface ao backend.',
     timeline: [
       {
-        period: '2020 – 2024',
+        period: '2021 – 2025',
         title: 'Graduação em Ciência da Computação',
         place: 'UNINORTE · Manaus',
         text: 'Base em software e sistemas.',
       },
       {
         period: '2022',
-        title: 'Estágio em Mobile e Ciência de Dados',
+        title: 'Estágio em React Native',
         place: 'Compass.UOL · Remoto',
-        text: 'Apps em React Native e dados na AWS.',
+        logo: `${import.meta.env.BASE_URL}logos/compass.svg`,
+        text: 'App de filmes em equipe de cinco estagiários.',
       },
       {
-        period: '2024 – hoje',
+        period: '2023',
+        title: 'Engenheiro de Dados',
+        place: 'Compass.UOL · Remoto',
+        logo: `${import.meta.env.BASE_URL}logos/compass.svg`,
+        text: 'ETL e painéis com serviços da AWS.',
+      },
+      {
+        period: '2024',
+        title: 'Desenvolvedor de Software',
+        place: 'ITRIAD (adquirida pelo Venturus) · Manaus',
+        logo: `${import.meta.env.BASE_URL}logos/itriad.svg`,
+        text: 'Web e sistemas embarcados: protocolo Matter em ESP32.',
+      },
+      {
+        period: '2025 – hoje',
         title: 'Desenvolvedor Full Stack',
         place: 'Venturus · Centro de Inovação Tecnológica',
+        logo: `${import.meta.env.BASE_URL}logos/venturus.png`,
         text: 'Interfaces, apps e serviços, de ponta a ponta.',
       },
       {
         period: '2026 – hoje',
         title: 'IA por voz',
         place: 'Venturus · Projeto atual',
+        logo: `${import.meta.env.BASE_URL}logos/venturus.png`,
         text: 'Na TV e no celular. Detalhes em "O que já vivi".',
       },
     ],
