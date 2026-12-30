@@ -351,15 +351,21 @@ export const story: StoryStep[] = [
         text: 'Base em software e sistemas.',
       },
       {
+        period: '2022',
+        title: 'Estágio em Mobile e Ciência de Dados',
+        place: 'Compass.UOL · Remoto',
+        text: 'Apps em React Native e dados na AWS.',
+      },
+      {
         period: '2024 – hoje',
         title: 'Desenvolvedor Full Stack',
-        place: 'Centro de Inovação Tecnológica',
+        place: 'Venturus · Centro de Inovação Tecnológica',
         text: 'Interfaces, apps e serviços, de ponta a ponta.',
       },
       {
         period: '2026 – hoje',
         title: 'IA por voz',
-        place: 'Projeto atual',
+        place: 'Venturus · Projeto atual',
         text: 'Na TV e no celular. Detalhes em "O que já vivi".',
       },
     ],

@@ -48,13 +48,14 @@ PT = dict(
         ('Inteligência artificial', 'LLMs, NLP, STT, TTS, Claude Code, MCP'),
     ],
     jobs=[
-        ('Desenvolvedor Full Stack', '2024 – atual', 'Web, Mobile, Smart TV e sistemas embarcados, com foco em qualidade e confiabilidade. Experiências sob NDA:', [
+        ('Desenvolvedor Full Stack', '2024 – atual', 'Venturus, Manaus', 'Web, Mobile, Smart TV e sistemas embarcados, com foco em qualidade e confiabilidade. Experiências sob NDA:', [
             'Gestão de estoque ponta a ponta: API central com regras de movimentação, painel web, aplicativo de inventário e deploy automatizado com CI/CD (React, Next.js, NestJS, React Native, SQL Server, PostgreSQL, TypeORM, Docker).',
             'Gateway de webhooks e APIs: filas por destino com retry, backoff e idempotência, para integrações resilientes a falhas externas (Node.js, NestJS, TypeScript, SQL Server, Docker).',
             'Aplicativo mobile offline-first: persistência local, fila de operações pendentes e sincronização em lote (React Native, TypeScript, SQLite, NestJS).',
             'Smart TV: navegação por foco com D-pad e layout adaptativo (Kotlin, Android TV, Jetpack Compose).',
         ]),
-        ('Assistente de IA por voz (TV e smartphone)', '2026 – atual', 'Integração entre TV e celular com modelos de linguagem, reconhecimento e síntese de voz, executados no próprio dispositivo Android e otimizados para recursos limitados (Kotlin, React Native).', []),
+        ('Assistente de IA por voz (TV e smartphone)', '2026 – atual', 'Venturus, Manaus', 'Integração entre TV e celular com modelos de linguagem, reconhecimento e síntese de voz, executados no próprio dispositivo Android e otimizados para recursos limitados (Kotlin, React Native).', []),
+        ('Estágio em Mobile e Ciência de Dados', '2022', 'Compass.UOL, remoto', 'Desenvolvimento de aplicativos com React Native e engenharia de dados na AWS, em projetos internos.', []),
     ],
     projects=[
         ('Mostra', 'envio de vídeos do celular para a Android TV pela rede local (Kotlin, Jetpack Compose).'),
@@ -79,13 +80,14 @@ EN = dict(
         ('Artificial intelligence', 'LLMs, NLP, STT, TTS, Claude Code, MCP'),
     ],
     jobs=[
-        ('Full Stack Developer', '2024 – present', 'Web, Mobile, Smart TV and embedded systems, focused on quality and reliability. Experience under NDA:', [
+        ('Full Stack Developer', '2024 – present', 'Venturus, Manaus', 'Web, Mobile, Smart TV and embedded systems, focused on quality and reliability. Experience under NDA:', [
             'End-to-end inventory management: central API with movement rules, web panel, inventory app and automated deployment with CI/CD (React, Next.js, NestJS, React Native, SQL Server, PostgreSQL, TypeORM, Docker).',
             'Webhooks and APIs gateway: per-destination queues with retry, backoff and idempotency, for integrations resilient to external failures (Node.js, NestJS, TypeScript, SQL Server, Docker).',
             'Offline-first mobile app: local persistence, pending operations queue and batch sync (React Native, TypeScript, SQLite, NestJS).',
             'Smart TV: focus-based D-pad navigation and adaptive layout (Kotlin, Android TV, Jetpack Compose).',
         ]),
-        ('Voice AI assistant (TV and smartphone)', '2026 – present', 'TV and phone integration with language models, speech recognition and synthesis, running on the Android device itself and optimized for limited resources (Kotlin, React Native).', []),
+        ('Voice AI assistant (TV and smartphone)', '2026 – present', 'Venturus, Manaus', 'TV and phone integration with language models, speech recognition and synthesis, running on the Android device itself and optimized for limited resources (Kotlin, React Native).', []),
+        ('Mobile and Data Science Intern', '2022', 'Compass.UOL, remote', 'Built apps with React Native and did data engineering on AWS in internal projects.', []),
     ],
     projects=[
         ('Mostra', 'sends videos from a phone to Android TV over the local network (Kotlin, Jetpack Compose).'),
@@ -110,8 +112,8 @@ def html(d):
            f'<header><h1>Estêvão Angeluz</h1><p class="role">{d["role"]}</p>', *(f'<p>{c}</p>' for c in CONTACT), '</header>',
            f'<h2>{h[0]}</h2><p>{d["summary"]}</p><h2>{h[1]}</h2>',
            *(f'<p><b>{k}:</b> {v}</p>' for k, v in d['skills']), f'<h2>{h[2]}</h2>']
-    for title, period, text, items in sorted(d['jobs'], key=lambda j: j[1], reverse=True):
-        out.append(f'<h3>{title} | {period}</h3><p class="meta">Venturus, Manaus</p><p>{text}</p>')
+    for title, period, place, text, items in sorted(d['jobs'], key=lambda j: j[1], reverse=True):
+        out.append(f'<h3>{title} | {period}</h3><p class="meta">{place}</p><p>{text}</p>')
         if items:
             out.append('<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>')
     out.append(f'<h2>{h[3]}</h2><ul>' + ''.join(f'<li><b>{link(f"{GH}/{n}", n)}</b>: {t}</li>' for n, t in d['projects']) + '</ul>')

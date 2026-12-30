@@ -24,15 +24,21 @@ const story: StoryStep[] = [
         text: 'A foundation in software and systems.',
       },
       {
+        period: '2022',
+        title: 'Mobile and Data Science Intern',
+        place: 'Compass.UOL · Remote',
+        text: 'React Native apps and data on AWS.',
+      },
+      {
         period: '2024 – today',
         title: 'Full Stack Developer',
-        place: 'Technology Innovation Center',
+        place: 'Venturus · Technology Innovation Center',
         text: 'Interfaces, apps and services, end to end.',
       },
       {
         period: '2026 – today',
         title: 'Voice AI',
-        place: 'Current project',
+        place: 'Venturus · Current project',
         text: `On TV and phone. Details in "What I've done in practice".`,
       },
     ],
