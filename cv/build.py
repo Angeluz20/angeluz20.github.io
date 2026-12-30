@@ -63,7 +63,7 @@ PT = dict(
         ('exploratory-charter', 'testes exploratórios com envio de bugs ao Azure DevOps ou Jira (React, JavaScript).'),
         ('TaskPlus', 'board de tarefas (Next.js, Firebase).'),
     ],
-    postgrad=('Pós-graduação em Desenvolvimento Full Stack', 'PUC Minas', 'em andamento'),
+    postgrad=('Pós-graduação em Desenvolvimento Full Stack', 'PUC Minas', '2026 – 2027 (em andamento)'),
     degree=('Bacharelado em Ciência da Computação', 'UNINORTE, Manaus', '2020 – 2024'),
 )
 
@@ -96,7 +96,7 @@ EN = dict(
         ('exploratory-charter', 'exploratory testing that sends bugs to Azure DevOps or Jira (React, JavaScript).'),
         ('TaskPlus', 'task board (Next.js, Firebase).'),
     ],
-    postgrad=('Postgraduate program in Full Stack Development', 'PUC Minas', 'in progress'),
+    postgrad=('Postgraduate program in Full Stack Development', 'PUC Minas', '2026 – 2027 (in progress)'),
     degree=("Bachelor's degree in Computer Science", 'UNINORTE, Manaus', '2020 – 2024'),
 )
 
