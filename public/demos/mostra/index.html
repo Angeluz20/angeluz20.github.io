@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostra — demo</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="mostra.css">
+</head>
+<body>
+<main class="page">
+  <header class="bar">
+    <a href="../../index.html" data-t="back"></a>
+    <nav>
+      <a href="https://github.com/Angeluz20/Mostra" target="_blank" rel="noreferrer noopener" data-t="code"></a>
+      <button type="button" id="lang"></button>
+    </nav>
+  </header>
+  <h1>Mostra</h1>
+  <p class="note" data-t="intro"></p>
+  <div class="stage">
+    <section class="phone" id="phone">
+      <div class="screen" id="connect">
+        <div class="logo">▶</div>
+        <h2>Mostra</h2>
+        <p class="dim" data-t="tagline"></p>
+        <button type="button" class="primary" id="scan" data-t="scan"></button>
+        <h3 data-t="found"></h3>
+        <button type="button" class="row" id="pickTv"><span data-t="tvName"></span><span>›</span></button>
+        <form id="pinForm" hidden>
+          <label for="pin" data-t="pinTitle"></label>
+          <input id="pin" inputmode="numeric" maxlength="6" autocomplete="off">
+          <button type="submit" class="primary" data-t="connect"></button>
+          <p class="error" id="pinError" hidden data-t="wrongPin"></p>
+        </form>
+      </div>
+      <div class="screen" id="gallery" hidden>
+        <div class="connected">
+          <span><small data-t="connectedTo"></small><strong data-t="tvName"></strong></span>
+          <button type="button" id="disconnect">✕</button>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <p class="dim tip" data-t="tap"></p>
+        <div class="now" id="now" hidden>
+          <small data-t="onTv"></small>
+          <strong id="title"></strong>
+          <input type="range" id="seek" min="0" max="8" step="0.05" value="0">
+          <div class="times"><span id="elapsed">0:00</span><span>0:08</span></div>
+          <div class="controls">
+            <button type="button" id="stop">■</button>
+            <button type="button" id="prev">⏮</button>
+            <button type="button" id="toggle" class="big">⏸</button>
+            <button type="button" id="next">⏭</button>
+          </div>
+        </div>
+        <div class="volume">
+          <button type="button" id="mute">🔊</button>
+          <input type="range" id="volume" min="0" max="100" value="30">
+        </div>
+      </div>
+    </section>
+    <section class="tv" id="tv">
+      <div class="waiting" id="waiting">
+        <div class="steps">
+          <div class="brand"><div class="logo">▶</div>Mostra</div>
+          <h2 data-t="bigTitle"></h2>
+          <p data-t="step1"></p>
+          <p data-t="step2"></p>
+          <p data-t="step3"></p>
+        </div>
+        <div class="pairing"><canvas id="qr" width="21" height="21"></canvas><small>PIN</small><strong id="code"></strong></div>
+      </div>
+      <div class="idle" id="idle" hidden>
+        <div class="logo">▶</div>
+        <h2 data-t="paired"></h2>
+        <p data-t="choose"></p>
+      </div>
+      <canvas class="video" id="video" width="640" height="360" hidden></canvas>
+      <div class="osd" id="osd" hidden></div>
+    </section>
+  </div>
+  <p class="note" data-t="help"></p>
+</main>
+<script type="module" src="mostra.js"></script>
+</body>
+</html>

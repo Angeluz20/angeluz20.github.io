@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monolith TV — demo</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="monolith.css">
+</head>
+<body>
+<main class="page">
+  <header class="bar">
+    <a href="../../index.html" data-t="back"></a>
+    <nav>
+      <a href="https://github.com/Angeluz20/MonolithTV" target="_blank" rel="noreferrer noopener" data-t="code"></a>
+      <button type="button" id="lang"></button>
+    </nav>
+  </header>
+  <h1>Monolith TV</h1>
+  <p class="note" data-t="intro"></p>
+  <div class="tv" id="tv">
+    <div class="glow" id="glow"></div>
+    <div class="top">
+      <span class="brand">Monolith TV</span>
+      <span class="clock" id="clock"></span>
+      <button type="button" class="round" id="openInputs" data-nav="top">⇥</button>
+      <button type="button" class="round" id="openSettings" data-nav="top">⚙</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="hint" id="hint"></p>
+    <aside class="panel" id="panel" hidden></aside>
+  </div>
+  <div class="remote" aria-label="remote">
+    <button type="button" data-key="ArrowUp" class="up">▲</button>
+    <button type="button" data-key="ArrowLeft" class="left">◀</button>
+    <button type="button" data-key="Enter" class="ok">OK</button>
+    <button type="button" data-key="ArrowRight" class="right">▶</button>
+    <button type="button" data-key="ArrowDown" class="down">▼</button>
+    <button type="button" data-key="Escape" class="extra" data-t="backKey"></button>
+    <button type="button" data-key="Move" class="extra" data-t="move"></button>
+    <button type="button" data-key="Home" class="extra" data-t="home"></button>
+  </div>
+  <p class="note" data-t="help"></p>
+</main>
+<script type="module" src="monolith.js"></script>
+</body>
+</html>
