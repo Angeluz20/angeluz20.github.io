@@ -8,13 +8,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GH = 'https://github.com/Angeluz20'
 
 CSS = """
-@page { size: A4; margin: 11mm 13mm; }
-body { margin: 0; font: 9.4pt/1.38 'Noto Sans', Arial, sans-serif; color: #1f2233; }
+@page { size: A4; margin: 9mm 13mm; }
+body { margin: 0; font: 9.2pt/1.34 'Noto Sans', Arial, sans-serif; color: #1f2233; }
 h1 { margin: 0; font-size: 20pt; line-height: 1.15; }
 .role { margin: 0 0 3px; font-size: 11pt; font-weight: 700; color: #4f46c8; }
 header p { margin: 0; }
 a { color: inherit; text-decoration: none; }
-h2 { margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #cfd2ea; font-size: 10pt; text-transform: uppercase; color: #4f46c8; }
+h2 { margin: 8px 0 3px; padding-bottom: 2px; border-bottom: 1px solid #cfd2ea; font-size: 10pt; text-transform: uppercase; color: #4f46c8; }
 h3 { margin: 5px 0 0; font-size: 9.6pt; }
 p { margin: 0; }
 .meta { color: #555a72; }
@@ -53,6 +53,8 @@ PT = dict(
             'Gateway de webhooks e APIs: filas por destino com retry, backoff e idempotência, para integrações resilientes a falhas externas (Node.js, NestJS, TypeScript, SQL Server, Docker).',
             'Aplicativo mobile offline-first: persistência local, fila de operações pendentes e sincronização em lote (React Native, TypeScript, SQLite, NestJS).',
             'Smart TV: navegação por foco com D-pad e layout adaptativo (Kotlin, Android TV, Jetpack Compose).',
+            'Produtividade do time: criação de skills para Claude Code que padronizam revisão de código, verificação de arquitetura, commits, pull requests, QA e relatórios.',
+            'Ferramentas internas: aplicativos Android e scripts que facilitam o desenvolvimento e os testes da equipe.',
         ]),
         ('Assistente de IA por voz (TV e smartphone)', '2026 – atual', 'Venturus, Manaus', 'Integração entre TV e celular com modelos de linguagem, reconhecimento e síntese de voz, executados no próprio dispositivo Android e otimizados para recursos limitados (Kotlin, React Native).', []),
         ('Estágio em Mobile e Ciência de Dados', '2022', 'Compass.UOL, remoto', 'Desenvolvimento de aplicativos com React Native e engenharia de dados na AWS, em projetos internos.', []),
@@ -86,6 +88,8 @@ EN = dict(
             'Webhooks and APIs gateway: per-destination queues with retry, backoff and idempotency, for integrations resilient to external failures (Node.js, NestJS, TypeScript, SQL Server, Docker).',
             'Offline-first mobile app: local persistence, pending operations queue and batch sync (React Native, TypeScript, SQLite, NestJS).',
             'Smart TV: focus-based D-pad navigation and adaptive layout (Kotlin, Android TV, Jetpack Compose).',
+            'Team productivity: built Claude Code skills that standardize code review, architecture checks, commits, pull requests, QA and reporting.',
+            'Internal tooling: Android apps and scripts that support the team\'s development and testing.',
         ]),
         ('Voice AI assistant (TV and smartphone)', '2026 – present', 'Venturus, Manaus', 'TV and phone integration with language models, speech recognition and synthesis, running on the Android device itself and optimized for limited resources (Kotlin, React Native).', []),
         ('Mobile and Data Science Intern', '2022', 'Compass.UOL, remote', 'Built apps with React Native and did data engineering on AWS in internal projects.', []),
