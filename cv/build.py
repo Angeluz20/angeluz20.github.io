@@ -8,8 +8,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GH = 'https://github.com/Angeluz20'
 
 CSS = """
-@page { size: A4; margin: 9mm 13mm; }
-body { margin: 0; font: 9.2pt/1.34 'Noto Sans', Arial, sans-serif; color: #1f2233; }
+@page { size: A4; margin: 8mm 13mm; }
+body { margin: 0; font: 9.1pt/1.31 'Noto Sans', Arial, sans-serif; color: #1f2233; }
 h1 { margin: 0; font-size: 20pt; line-height: 1.15; }
 .role { margin: 0 0 3px; font-size: 11pt; font-weight: 700; color: #4f46c8; }
 header p { margin: 0; }
@@ -37,14 +37,14 @@ CONTACT = [
 PT = dict(
     lang='pt-BR', file='curriculo-estevao-angeluz.pdf', title='Currículo — Estêvão Angeluz',
     role='Desenvolvedor Full Stack',
-    headings=['Resumo', 'Habilidades técnicas', 'Experiência profissional', 'Projetos', 'Formação acadêmica', 'Certificações'],
+    headings=['Resumo', 'Habilidades técnicas', 'Experiência profissional', 'Projetos', 'Formação acadêmica', 'Certificações', 'Idiomas'],
     summary='Desenvolvedor Full Stack formado em Ciência da Computação, com foco em Android, Smart TV e sistemas embarcados. Na Venturus desde 2024, uso Kotlin, Jetpack Compose, React Native, React e NestJS para entregar de interfaces de tela grande a backends de estoque e automação. Hoje atuo no desenvolvimento de um assistente de IA por voz (LLMs, STT e TTS).',
     skills=[
         ('Frontend', 'React, Next.js, TypeScript, JavaScript'),
-        ('Backend', 'Node.js, NestJS, APIs, webhooks'),
+        ('Backend', 'Node.js, NestJS, APIs REST, webhooks'),
         ('Mobile e Smart TV', 'Kotlin, Android, Android TV, Jetpack Compose, React Native'),
         ('Bancos de dados', 'SQL Server, MySQL, PostgreSQL, SQLite, TypeORM'),
-        ('DevOps', 'Docker, CI/CD, Linux'),
+        ('DevOps e métodos', 'Git, Docker, CI/CD, Linux, Scrum'),
         ('Inteligência artificial', 'LLMs, NLP, STT, TTS, Claude Code, MCP'),
     ],
     jobs=[
@@ -65,6 +65,7 @@ PT = dict(
         ('exploratory-charter', 'testes exploratórios com envio de bugs ao Azure DevOps ou Jira (React, JavaScript).'),
         ('TaskPlus', 'board de tarefas (Next.js, Firebase).'),
     ],
+    languages='Inglês: intermediário',
     postgrad=('Pós-graduação em Desenvolvimento Full Stack', 'PUC Minas', '2026 – 2027 (em andamento)'),
     degree=('Bacharelado em Ciência da Computação', 'UNINORTE, Manaus', '2020 – 2024'),
 )
@@ -72,14 +73,14 @@ PT = dict(
 EN = dict(
     lang='en', file='resume-estevao-angeluz.pdf', title='Resume — Estêvão Angeluz',
     role='Full Stack Developer',
-    headings=['Summary', 'Technical skills', 'Professional experience', 'Projects', 'Education', 'Certifications'],
+    headings=['Summary', 'Technical skills', 'Professional experience', 'Projects', 'Education', 'Certifications', 'Languages'],
     summary='Full Stack Developer with a Computer Science degree, focused on Android, Smart TV and embedded systems. At Venturus since 2024, I use Kotlin, Jetpack Compose, React Native, React and NestJS to deliver everything from big-screen interfaces to inventory and automation backends. I currently work on a voice AI assistant (LLMs, STT and TTS).',
     skills=[
         ('Frontend', 'React, Next.js, TypeScript, JavaScript'),
-        ('Backend', 'Node.js, NestJS, APIs, webhooks'),
+        ('Backend', 'Node.js, NestJS, REST APIs, webhooks'),
         ('Mobile and Smart TV', 'Kotlin, Android, Android TV, Jetpack Compose, React Native'),
         ('Databases', 'SQL Server, MySQL, PostgreSQL, SQLite, TypeORM'),
-        ('DevOps', 'Docker, CI/CD, Linux'),
+        ('DevOps and methods', 'Git, Docker, CI/CD, Linux, Scrum'),
         ('Artificial intelligence', 'LLMs, NLP, STT, TTS, Claude Code, MCP'),
     ],
     jobs=[
@@ -100,6 +101,7 @@ EN = dict(
         ('exploratory-charter', 'exploratory testing that sends bugs to Azure DevOps or Jira (React, JavaScript).'),
         ('TaskPlus', 'task board (Next.js, Firebase).'),
     ],
+    languages='English: intermediate',
     postgrad=('Postgraduate program in Full Stack Development', 'PUC Minas', '2026 – 2027 (in progress)'),
     degree=("Bachelor's degree in Computer Science", 'UNINORTE, Manaus', '2020 – 2024'),
 )
@@ -127,6 +129,7 @@ def html(d):
     for degree, school, years in (d['postgrad'], d['degree']):
         out.append(f'<h3>{degree} | {years}</h3><p class="meta">{school}</p>')
     out.append(f'<h2>{h[5]}</h2><ul>' + ''.join(f'<li>{link(u, n)}</li>' for n, u in CERTS) + '</ul>')
+    out.append(f'<h2>{h[6]}</h2><p>{d["languages"]}</p>')
     return ''.join(out)
 
 
