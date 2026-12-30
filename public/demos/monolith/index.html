@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monolith TV — demo</title>
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="stylesheet" href="../demo.css?v=4">
-<link rel="stylesheet" href="monolith.css?v=4">
+<link rel="stylesheet" href="../demo.css?v=5">
+<link rel="stylesheet" href="monolith.css?v=5">
 </head>
 <body>
 <main class="page">
   <header class="bar">
-    <a href="../../index.html" data-t="back"></a>
+    <a href="../../index.html"><i data-icon="back"></i> <span data-t="back"></span></a>
     <nav>
       <a href="https://github.com/Angeluz20/MonolithTV" target="_blank" rel="noreferrer noopener" data-t="code"></a>
       <button type="button" id="lang"></button>
@@ -25,8 +25,8 @@
     <div class="top">
       <span class="brand">Monolith TV</span>
       <span class="clock" id="clock"></span>
-      <button type="button" class="round" id="openInputs" data-nav="top">⇥</button>
-      <button type="button" class="round" id="openSettings" data-nav="top">⚙</button>
+      <button type="button" class="round" id="openInputs" data-nav="top" data-label="inputs"><i data-icon="inputs"></i></button>
+      <button type="button" class="round" id="openSettings" data-nav="top" data-label="settings"><i data-icon="settings"></i></button>
     </div>
     <div class="grid" id="grid"></div>
     <p class="hint" id="hint"></p>
@@ -36,28 +36,28 @@
   </div>
   <div class="remote" role="group" data-label="remote">
     <span class="led" id="led"></span>
-    <button type="button" data-key="Power" data-label="power" class="power">⏻</button>
+    <button type="button" data-key="Power" data-label="power" class="power"><i data-icon="power"></i></button>
     <div class="row">
-      <button type="button" data-key="Inputs" data-label="inputs">⇥</button>
-      <button type="button" data-key="Move" data-label="move">⇄</button>
-      <button type="button" data-key="Settings" data-label="settings">⚙</button>
+      <button type="button" data-key="Inputs" data-label="inputs"><i data-icon="inputs"></i></button>
+      <button type="button" data-key="Move" data-label="move"><i data-icon="move"></i></button>
+      <button type="button" data-key="Settings" data-label="settings"><i data-icon="settings"></i></button>
     </div>
     <div class="dpad">
-      <button type="button" data-key="ArrowUp" data-label="upKey" class="up">▲</button>
-      <button type="button" data-key="ArrowLeft" data-label="leftKey" class="left">◀</button>
+      <button type="button" data-key="ArrowUp" data-label="upKey" class="up"><i data-icon="up"></i></button>
+      <button type="button" data-key="ArrowLeft" data-label="leftKey" class="left"><i data-icon="left"></i></button>
       <button type="button" data-key="Enter" class="ok">OK</button>
-      <button type="button" data-key="ArrowRight" data-label="rightKey" class="right">▶</button>
-      <button type="button" data-key="ArrowDown" data-label="downKey" class="down">▼</button>
+      <button type="button" data-key="ArrowRight" data-label="rightKey" class="right"><i data-icon="right"></i></button>
+      <button type="button" data-key="ArrowDown" data-label="downKey" class="down"><i data-icon="down"></i></button>
     </div>
     <div class="row">
-      <button type="button" data-key="Escape" data-label="backKey">↩</button>
-      <button type="button" data-key="Home" data-label="home">⌂</button>
-      <button type="button" data-key="Mute" data-label="mute">🔇</button>
+      <button type="button" data-key="Escape" data-label="backKey"><i data-icon="return"></i></button>
+      <button type="button" data-key="Home" data-label="home"><i data-icon="home"></i></button>
+      <button type="button" data-key="Mute" data-label="mute"><i data-icon="muted"></i></button>
     </div>
     <div class="rocker">
-      <button type="button" data-key="VolumeUp" data-label="volumeUp">+</button>
+      <button type="button" data-key="VolumeUp" data-label="volumeUp"><i data-icon="plus"></i></button>
       <span>VOL</span>
-      <button type="button" data-key="VolumeDown" data-label="volumeDown">−</button>
+      <button type="button" data-key="VolumeDown" data-label="volumeDown"><i data-icon="minus"></i></button>
     </div>
     <span class="maker">MONOLITH</span>
   </div>
@@ -73,6 +73,6 @@
     <details><summary data-t="benchTable"></summary><div class="scroll"><table id="table"></table></div></details>
   </section>
 </main>
-<script type="module" src="monolith.js?v=4"></script>
+<script type="module" src="monolith.js?v=5"></script>
 </body>
 </html>

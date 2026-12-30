@@ -70,3 +70,7 @@
 .bench table { border-collapse: collapse; margin-top: 8px; width: 100%; }
 .bench caption { text-align: left; color: #a2a2ad; line-height: 1.5; margin-bottom: 8px; }
 .bench th, .bench td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid #2c2c34; font-weight: 400; }
+.card.banner span { display: flex; align-items: center; gap: 0.4em; }
+.round, .remote button { display: grid; place-items: center; }
+.remote .ico { width: 18px; height: 18px; }
+.remote .dpad .ico { width: 14px; height: 14px; }

@@ -1,8 +1,10 @@
 import { setupLanguage } from '../demo.js'
+import { icon } from '../icons.js?v=5'
 
 const strings = {
   pt: {
-    back: '← Voltar ao portfólio', code: 'Ver código',
+    disconnect: 'Desconectar', stop: 'Parar', previous: 'Anterior', next: 'Próximo', playPause: 'Reproduzir ou pausar', mute: 'Silenciar',
+    back: 'Voltar ao portfólio', code: 'Ver código',
     intro: 'Demonstração web do app que envia vídeos do celular para a Android TV. Os vídeos são animações geradas aqui mesmo; nada sai do seu navegador.',
     help: 'Toque em “Escanear QR Code” ou escolha a TV e digite o PIN. Depois, toque em um vídeo. No app real, o celular e a TV precisam estar na mesma rede.',
     tagline: 'Seus vídeos na tela grande', scan: 'Escanear QR Code', found: 'TVs encontradas', tvName: 'TV da sala', pinTitle: 'Digite o PIN mostrado na TV',
@@ -11,7 +13,8 @@ const strings = {
     step2: '2  Toque em “Escanear QR Code”.', step3: '3  Ou escolha a TV e digite o PIN.', paired: 'Celular conectado', choose: 'Escolha um vídeo no celular.', muted: 'Sem som',
   },
   en: {
-    back: '← Back to portfolio', code: 'View code',
+    disconnect: 'Disconnect', stop: 'Stop', previous: 'Previous', next: 'Next', playPause: 'Play or pause', mute: 'Mute',
+    back: 'Back to portfolio', code: 'View code',
     intro: 'Web demo of the app that sends videos from a phone to Android TV. The videos are animations generated right here; nothing leaves your browser.',
     help: 'Tap “Scan QR code”, or pick the TV and type the PIN. Then tap a video. In the real app, phone and TV must be on the same network.',
     tagline: 'Your videos on the big screen', scan: 'Scan QR code', found: 'TVs found', tvName: 'Living room TV', pinTitle: 'Enter the PIN shown on the TV',
@@ -77,8 +80,8 @@ const t = language.t
 const clock = (seconds) => `0:${String(Math.floor(seconds)).padStart(2, '0')}`
 let osdTimer
 
-function osd(text) {
-  $('osd').textContent = text
+function osd(name, text) {
+  $('osd').innerHTML = `${icon(name)} ${text}`
   $('osd').hidden = false
   clearTimeout(osdTimer)
   osdTimer = setTimeout(() => ($('osd').hidden = true), 1200)
@@ -100,8 +103,9 @@ function render() {
   $('video').hidden = !playing
   $('now').hidden = !playing
   $('title').textContent = playing ? `${t('video')} ${state.current + 1} ${t('of')} ${scenes.length}` : ''
-  $('toggle').textContent = state.playing ? '⏸' : '▶'
-  $('mute').textContent = state.muted ? '🔇' : '🔊'
+  $('toggle').innerHTML = icon(state.playing ? 'pause' : 'play')
+  $('mute').innerHTML = icon(state.muted ? 'muted' : 'volume')
+  for (const [id, label] of [['disconnect', 'disconnect'], ['stop', 'stop'], ['prev', 'previous'], ['next', 'next'], ['toggle', 'playPause'], ['mute', 'mute']]) $(id).setAttribute('aria-label', t(label))
   for (const [index, tile] of [...$('tiles').children].entries()) {
     tile.setAttribute('aria-current', String(index === state.current))
     tile.setAttribute('aria-label', `${t('video')} ${index + 1}`)
@@ -150,12 +154,12 @@ $('seek').addEventListener('input', (event) => { state.time = Number(event.targe
 $('volume').addEventListener('input', (event) => {
   state.volume = Number(event.target.value)
   state.muted = false
-  osd(`🔊 ${state.volume}%`)
+  osd('volume', `${state.volume}%`)
   render()
 })
 $('mute').addEventListener('click', () => {
   state.muted = !state.muted
-  osd(state.muted ? `🔇 ${t('muted')}` : `🔊 ${state.volume}%`)
+  osd(state.muted ? 'muted' : 'volume', state.muted ? t('muted') : `${state.volume}%`)
   render()
 })
 

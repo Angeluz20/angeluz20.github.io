@@ -1,4 +1,5 @@
 import { setupLanguage } from '../demo.js'
+import { icon } from '../icons.js?v=5'
 
 const strings = {
   pt: {
@@ -8,7 +9,7 @@ const strings = {
     benchMemory: 'Menos memória no Monolith não significa memória livre na TV: o launcher do Google continua rodando em segundo plano.',
     benchJank: 'Onde o Monolith perde: tem proporcionalmente mais quadros atrasados, apesar de o tempo mediano por quadro ser menor.',
     remote: 'Controle remoto', power: 'Ligar ou desligar', upKey: 'Para cima', downKey: 'Para baixo', leftKey: 'Para a esquerda', rightKey: 'Para a direita', mute: 'Silenciar', muted: 'Sem som', volumeUp: 'Aumentar o volume', volumeDown: 'Diminuir o volume',
-    back: '← Voltar ao portfólio', code: 'Ver código', backKey: 'Voltar', move: 'Mover', home: 'Início',
+    back: 'Voltar ao portfólio', code: 'Ver código', backKey: 'Voltar', move: 'Mover', home: 'Início',
     intro: 'Demonstração web do launcher para Android TV. Os apps são fictícios e a interface é recriada no navegador.',
     help: 'Teclado: setas para navegar, Enter para OK (segure para mover um card) e Esc para voltar. O controle ao lado, o mouse e o toque também funcionam.',
     settings: 'Configurações', grid: 'Tamanho da grade', large: 'Grande', compact: 'Compacto', style: 'Estilo dos cards', icon: 'Ícone', banner: 'Banner',
@@ -23,7 +24,7 @@ const strings = {
     benchMemory: 'Less memory in Monolith does not mean free memory on the TV: the Google launcher keeps running in the background.',
     benchJank: 'Where Monolith loses: a larger share of its frames are late, even though its median frame time is lower.',
     remote: 'Remote control', power: 'Power', upKey: 'Up', downKey: 'Down', leftKey: 'Left', rightKey: 'Right', mute: 'Mute', muted: 'Muted', volumeUp: 'Volume up', volumeDown: 'Volume down',
-    back: '← Back to portfolio', code: 'View code', backKey: 'Back', move: 'Move', home: 'Home',
+    back: 'Back to portfolio', code: 'View code', backKey: 'Back', move: 'Move', home: 'Home',
     intro: 'Web demo of the Android TV launcher. The apps are fictional and the interface is recreated in the browser.',
     help: 'Keyboard: arrows to move, Enter for OK (hold to move a card) and Esc to go back. The remote, mouse and touch work too.',
     settings: 'Settings', grid: 'Grid size', large: 'Large', compact: 'Compact', style: 'Card style', icon: 'Icon', banner: 'Banner',
@@ -34,10 +35,10 @@ const strings = {
 }
 
 const catalog = [
-  ['Cine+', '▶', '#1c4fd8', '#0b1f66'], ['Tocaí', '♫', '#ff3b5c', '#8f0f2c'], ['Arena', '⚽', '#0f9d58', '#064d2b'], ['Lumen', '◐', '#f4f4f5', '#c9c9d1'],
-  ['Jogos', '✦', '#7b3ff2', '#361480'], ['Fotos', '▣', '#ff8a1f', '#a84700'], ['Clima', '☀', '#19b5d8', '#0a5f78'], ['Web', '◎', '#4c6ef5', '#1f2f87'],
-  ['Pastas', '▤', '#d9a441', '#7a5410'], ['Rádio', '◉', '#e8590c', '#6e2500'], ['Loja', '◆', '#20c997', '#0b5e46'], ['Ajustes', '⚙', '#5c5f66', '#2c2e33'],
-  ['Kids', '★', '#f06595', '#8a1f4b'], ['Notícias', '≣', '#c92a2a', '#5f0f0f'],
+  ['Cine+', 'play', '#1c4fd8', '#0b1f66'], ['Tocaí', 'music', '#ff3b5c', '#8f0f2c'], ['Arena', 'ball', '#0f9d58', '#064d2b'], ['Lumen', 'contrast', '#f4f4f5', '#c9c9d1'],
+  ['Jogos', 'gamepad', '#7b3ff2', '#361480'], ['Fotos', 'image', '#ff8a1f', '#a84700'], ['Clima', 'sun', '#19b5d8', '#0a5f78'], ['Web', 'globe', '#4c6ef5', '#1f2f87'],
+  ['Pastas', 'folder', '#d9a441', '#7a5410'], ['Rádio', 'radio', '#e8590c', '#6e2500'], ['Loja', 'bag', '#20c997', '#0b5e46'], ['Ajustes', 'settings', '#5c5f66', '#2c2e33'],
+  ['Kids', 'star', '#f06595', '#8a1f4b'], ['Notícias', 'news', '#c92a2a', '#5f0f0f'],
 ].map(([name, glyph, from, to]) => ({ name, glyph, from, to }))
 
 const state = {
@@ -130,7 +131,7 @@ function renderGrid() {
     card.style.background = `linear-gradient(135deg, ${from}, ${to})`
     card.style.color = ink
     const inner = document.createElement('span')
-    inner.textContent = state.style === 'banner' ? `${glyph} ${name}` : glyph
+    inner.innerHTML = state.style === 'banner' ? `${icon(glyph)} ${name}` : icon(glyph)
     if (state.style === 'icon') inner.style.background = 'rgba(0,0,0,.28)'
     card.append(inner)
     item.append(card)
@@ -162,7 +163,8 @@ function renderPanel() {
     field.dataset.panel = index
     field.append(item.label)
     const detail = document.createElement('small')
-    detail.textContent = item.detail ?? (item.on ? '✓' : '')
+    if (item.detail) detail.textContent = item.detail
+    else if (item.on) detail.innerHTML = icon('check')
     field.append(detail)
     nodes.push(field)
   })
@@ -185,7 +187,7 @@ function volume(delta) {
     state.volume = Math.min(100, Math.max(0, state.volume + delta))
     state.muted = false
   } else state.muted = !state.muted
-  $('osd').textContent = state.muted ? `🔇 ${t('muted')}` : `🔊 ${state.volume}%`
+  $('osd').innerHTML = `${icon(state.muted ? 'muted' : 'volume')} ${state.muted ? t('muted') : `${state.volume}%`}`
   $('osd').hidden = false
   clearTimeout(osdTimer)
   osdTimer = setTimeout(() => ($('osd').hidden = true), 1500)

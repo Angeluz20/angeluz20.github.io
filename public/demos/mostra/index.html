@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mostra — demo</title>
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="stylesheet" href="../demo.css">
-<link rel="stylesheet" href="mostra.css">
+<link rel="stylesheet" href="../demo.css?v=5">
+<link rel="stylesheet" href="mostra.css?v=5">
 </head>
 <body>
 <main class="page">
   <header class="bar">
-    <a href="../../index.html" data-t="back"></a>
+    <a href="../../index.html"><i data-icon="back"></i> <span data-t="back"></span></a>
     <nav>
       <a href="https://github.com/Angeluz20/Mostra" target="_blank" rel="noreferrer noopener" data-t="code"></a>
       <button type="button" id="lang"></button>
@@ -22,12 +22,12 @@
   <div class="stage">
     <section class="phone" id="phone">
       <div class="screen" id="connect">
-        <div class="logo">▶</div>
+        <div class="logo"><i data-icon="play"></i></div>
         <h2>Mostra</h2>
         <p class="dim" data-t="tagline"></p>
         <button type="button" class="primary" id="scan" data-t="scan"></button>
         <h3 data-t="found"></h3>
-        <button type="button" class="row" id="pickTv"><span data-t="tvName"></span><span>›</span></button>
+        <button type="button" class="row" id="pickTv"><span data-t="tvName"></span><span><i data-icon="chevron"></i></span></button>
         <form id="pinForm" hidden>
           <label for="pin" data-t="pinTitle"></label>
           <input id="pin" inputmode="numeric" maxlength="6" autocomplete="off">
@@ -38,7 +38,7 @@
       <div class="screen" id="gallery" hidden>
         <div class="connected">
           <span><small data-t="connectedTo"></small><strong data-t="tvName"></strong></span>
-          <button type="button" id="disconnect">✕</button>
+          <button type="button" id="disconnect"><i data-icon="close"></i></button>
         </div>
         <div class="tiles" id="tiles"></div>
         <p class="dim tip" data-t="tap"></p>
@@ -48,14 +48,14 @@
           <input type="range" id="seek" min="0" max="8" step="0.05" value="0">
           <div class="times"><span id="elapsed">0:00</span><span>0:08</span></div>
           <div class="controls">
-            <button type="button" id="stop">■</button>
-            <button type="button" id="prev">⏮</button>
-            <button type="button" id="toggle" class="big">⏸</button>
-            <button type="button" id="next">⏭</button>
+            <button type="button" id="stop"><i data-icon="stop"></i></button>
+            <button type="button" id="prev"><i data-icon="previous"></i></button>
+            <button type="button" id="toggle" class="big"><i data-icon="pause"></i></button>
+            <button type="button" id="next"><i data-icon="next"></i></button>
           </div>
         </div>
         <div class="volume">
-          <button type="button" id="mute">🔊</button>
+          <button type="button" id="mute"><i data-icon="volume"></i></button>
           <input type="range" id="volume" min="0" max="100" value="30">
         </div>
       </div>
@@ -63,7 +63,7 @@
     <section class="tv" id="tv">
       <div class="waiting" id="waiting">
         <div class="steps">
-          <div class="brand"><div class="logo">▶</div>Mostra</div>
+          <div class="brand"><div class="logo"><i data-icon="play"></i></div>Mostra</div>
           <h2 data-t="bigTitle"></h2>
           <p data-t="step1"></p>
           <p data-t="step2"></p>
@@ -72,7 +72,7 @@
         <div class="pairing"><canvas id="qr" width="21" height="21"></canvas><small>PIN</small><strong id="code"></strong></div>
       </div>
       <div class="idle" id="idle" hidden>
-        <div class="logo">▶</div>
+        <div class="logo"><i data-icon="play"></i></div>
         <h2 data-t="paired"></h2>
         <p data-t="choose"></p>
       </div>
@@ -82,6 +82,6 @@
   </div>
   <p class="note" data-t="help"></p>
 </main>
-<script type="module" src="mostra.js"></script>
+<script type="module" src="mostra.js?v=5"></script>
 </body>
 </html>

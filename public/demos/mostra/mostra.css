@@ -39,3 +39,5 @@ input[type='range'] { width: 100%; accent-color: #ff5b36; }
 .idle h2 { color: #ff5b36; font-size: 3cqw; }
 .video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .osd { position: absolute; top: 3cqw; right: 3cqw; background: rgba(0, 0, 0, 0.7); padding: 1cqw 2cqw; border-radius: 1cqw; font-size: 2cqw; }
+.phone button:not(.primary):not(.row) .ico { width: 20px; height: 20px; }
+.controls button, #mute { display: grid; place-items: center; }
