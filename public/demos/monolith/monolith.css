@@ -49,3 +49,24 @@
 .maker { font-size: 10px; letter-spacing: 3px; color: #6d6d78; }
 @media (max-width: 900px) { .room { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } .remote { zoom: 0.68; } }
 @media (max-width: 520px) { .room { grid-template-columns: minmax(0, 1fr); justify-items: center; } .remote { zoom: 1; } }
+.bench { display: grid; gap: 12px; margin-top: 20px; padding-top: 24px; border-top: 1px solid #2c2c34; }
+.bench h2 { font-size: 19px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; font-size: 14px; color: #c9c9d1; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; }
+.ours { background: #3987e5; }
+.google { background: #d95926; }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+@media (max-width: 640px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+.charts figcaption { font-size: 14px; margin-bottom: 8px; }
+.meter { display: grid; grid-template-columns: minmax(0, 1fr) 68px; align-items: center; gap: 8px; margin-top: 2px; }
+.track { border-left: 1px solid #55555f; }
+.track i { display: block; height: 16px; border-radius: 0 4px 4px 0; }
+.meter b { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bench details { font-size: 14px; color: #c9c9d1; }
+.bench summary { cursor: pointer; }
+.scroll { overflow-x: auto; }
+.bench table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+.bench caption { text-align: left; color: #a2a2ad; line-height: 1.5; margin-bottom: 8px; }
+.bench th, .bench td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid #2c2c34; font-weight: 400; }

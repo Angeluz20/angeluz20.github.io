@@ -2,6 +2,11 @@ import { setupLanguage } from '../demo.js'
 
 const strings = {
   pt: {
+    benchTitle: 'Comparação com o launcher do Google TV', benchIntro: 'Medido em 29/12/2026 numa TCL 40S5K com 1 GB de RAM. Em todos os gráficos, menor é melhor.',
+    googleName: 'Launcher do Google TV', benchTable: 'Ver em tabela e como foi medido', metric: 'Métrica',
+    startup: 'Abertura a frio', memory: 'Memória (PSS)', frame: 'Tempo de quadro (mediana)', jank: 'Quadros atrasados',
+    benchMemory: 'Menos memória no Monolith não significa memória livre na TV: o launcher do Google continua rodando em segundo plano.',
+    benchJank: 'Onde o Monolith perde: tem proporcionalmente mais quadros atrasados, apesar de o tempo mediano por quadro ser menor.',
     remote: 'Controle remoto', power: 'Ligar ou desligar', upKey: 'Para cima', downKey: 'Para baixo', leftKey: 'Para a esquerda', rightKey: 'Para a direita', mute: 'Silenciar', muted: 'Sem som', volumeUp: 'Aumentar o volume', volumeDown: 'Diminuir o volume',
     back: '← Voltar ao portfólio', code: 'Ver código', backKey: 'Voltar', move: 'Mover', home: 'Início',
     intro: 'Demonstração web do launcher para Android TV. Os apps são fictícios e a interface é recriada no navegador.',
@@ -12,6 +17,11 @@ const strings = {
     moveHint: 'Mova com as setas. OK para concluir.', opened: 'Na TV, este passo abriria', empty: 'Nenhum app na tela.',
   },
   en: {
+    benchTitle: 'Compared with the Google TV launcher', benchIntro: 'Measured on December 29, 2026 on a TCL 40S5K with 1 GB of RAM. Lower is better in every chart.',
+    googleName: 'Google TV launcher', benchTable: 'Show as a table and how it was measured', metric: 'Metric',
+    startup: 'Cold start', memory: 'Memory (PSS)', frame: 'Frame time (median)', jank: 'Janky frames',
+    benchMemory: 'Less memory in Monolith does not mean free memory on the TV: the Google launcher keeps running in the background.',
+    benchJank: 'Where Monolith loses: a larger share of its frames are late, even though its median frame time is lower.',
     remote: 'Remote control', power: 'Power', upKey: 'Up', downKey: 'Down', leftKey: 'Left', rightKey: 'Right', mute: 'Mute', muted: 'Muted', volumeUp: 'Volume up', volumeDown: 'Volume down',
     back: '← Back to portfolio', code: 'View code', backKey: 'Back', move: 'Move', home: 'Home',
     intro: 'Web demo of the Android TV launcher. The apps are fictional and the interface is recreated in the browser.',
@@ -43,7 +53,32 @@ const columns = () => (state.size === 'large' ? 4 : 6)
 let toastTimer
 let hintText = ''
 
-const language = setupLanguage(strings, () => render())
+const bench = [
+  { name: 'startup', ours: 0.77, google: 0.89, digits: 2, unit: 's' },
+  { name: 'memory', ours: 45, google: 111, digits: 0, unit: 'MB' },
+  { name: 'frame', ours: 25.5, google: 30, digits: 1, unit: 'ms' },
+  { name: 'jank', ours: 30, google: 21, digits: 0, unit: '%' },
+]
+const method = {
+  pt: 'Mediana de 10 aberturas a frio, média de 2 leituras de memória e mediana de 6 rodadas de navegação por setas (gfxinfo). Os dois launchers receberam a mesma sequência de teclas; o do Google desenha cerca do dobro de quadros nesse percurso.',
+  en: 'Median of 10 cold starts, average of 2 memory readings and median of 6 arrow-key navigation runs (gfxinfo). Both launchers got the same key sequence; the Google one draws about twice as many frames along it.',
+}
+
+function renderBench() {
+  const format = (value, m) => `${value.toLocaleString(language.locale(), { minimumFractionDigits: m.digits, maximumFractionDigits: m.digits })}${m.unit === '%' ? '' : ' '}${m.unit}`
+  $('charts').innerHTML = bench.map((m) => {
+    const max = Math.max(m.ours, m.google)
+    const bar = (kind, label) => `<div class="meter" title="${label}: ${format(m[kind], m)}"><div class="track"><i class="${kind}" style="width:${(m[kind] / max) * 100}%"></i></div><b>${format(m[kind], m)}</b><span class="sr">${label}</span></div>`
+    return `<figure><figcaption>${t(m.name)}</figcaption>${bar('ours', 'Monolith TV')}${bar('google', t('googleName'))}</figure>`
+  }).join('')
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'pt'
+  $('table').innerHTML = `<caption>${method[lang]}</caption><tr><th>${t('metric')}</th><th>Monolith TV</th><th>${t('googleName')}</th></tr>${bench.map((m) => `<tr><th>${t(m.name)}</th><td>${format(m.ours, m)}</td><td>${format(m.google, m)}</td></tr>`).join('')}`
+}
+
+const language = setupLanguage(strings, () => {
+  renderBench()
+  render()
+})
 const t = language.t
 
 function toast(text) {

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monolith TV — demo</title>
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="stylesheet" href="../demo.css?v=3">
-<link rel="stylesheet" href="monolith.css?v=3">
+<link rel="stylesheet" href="../demo.css?v=4">
+<link rel="stylesheet" href="monolith.css?v=4">
 </head>
 <body>
 <main class="page">
@@ -63,7 +63,16 @@
   </div>
   </div>
   <p class="note" data-t="help"></p>
+  <section class="bench" aria-labelledby="benchTitle">
+    <h2 id="benchTitle" data-t="benchTitle"></h2>
+    <p class="note" data-t="benchIntro"></p>
+    <ul class="legend"><li><i class="ours"></i>Monolith TV</li><li><i class="google"></i><span data-t="googleName"></span></li></ul>
+    <div class="charts" id="charts"></div>
+    <p class="note" data-t="benchMemory"></p>
+    <p class="note" data-t="benchJank"></p>
+    <details><summary data-t="benchTable"></summary><div class="scroll"><table id="table"></table></div></details>
+  </section>
 </main>
-<script type="module" src="monolith.js?v=3"></script>
+<script type="module" src="monolith.js?v=4"></script>
 </body>
 </html>
