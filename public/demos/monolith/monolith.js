@@ -2,18 +2,20 @@ import { setupLanguage } from '../demo.js'
 
 const strings = {
   pt: {
+    remote: 'Controle remoto', power: 'Ligar ou desligar', upKey: 'Para cima', downKey: 'Para baixo', leftKey: 'Para a esquerda', rightKey: 'Para a direita', mute: 'Silenciar', muted: 'Sem som', volumeUp: 'Aumentar o volume', volumeDown: 'Diminuir o volume',
     back: '← Voltar ao portfólio', code: 'Ver código', backKey: 'Voltar', move: 'Mover', home: 'Início',
     intro: 'Demonstração web do launcher para Android TV. Os apps são fictícios e a interface é recriada no navegador.',
-    help: 'Teclado: setas para navegar, Enter para OK (segure para mover um card) e Esc para voltar. Também funciona com mouse e toque.',
+    help: 'Teclado: setas para navegar, Enter para OK (segure para mover um card) e Esc para voltar. O controle ao lado, o mouse e o toque também funcionam.',
     settings: 'Configurações', grid: 'Tamanho da grade', large: 'Grande', compact: 'Compacto', style: 'Estilo dos cards', icon: 'Ícone', banner: 'Banner',
     names: 'Nomes dos apps', shown: 'Visíveis', hidden: 'Ocultos', theme: 'Fundo', oled: 'Preto OLED', graphite: 'Cinza Grafite', blue: 'Azul Noturno',
     onScreen: 'Apps na tela', inputs: 'Entradas', connected: 'Conectada', standby: 'Em espera', none: 'Sem sinal', antenna: 'TV aberta',
     moveHint: 'Mova com as setas. OK para concluir.', opened: 'Na TV, este passo abriria', empty: 'Nenhum app na tela.',
   },
   en: {
+    remote: 'Remote control', power: 'Power', upKey: 'Up', downKey: 'Down', leftKey: 'Left', rightKey: 'Right', mute: 'Mute', muted: 'Muted', volumeUp: 'Volume up', volumeDown: 'Volume down',
     back: '← Back to portfolio', code: 'View code', backKey: 'Back', move: 'Move', home: 'Home',
     intro: 'Web demo of the Android TV launcher. The apps are fictional and the interface is recreated in the browser.',
-    help: 'Keyboard: arrows to move, Enter for OK (hold to move a card) and Esc to go back. Mouse and touch work too.',
+    help: 'Keyboard: arrows to move, Enter for OK (hold to move a card) and Esc to go back. The remote, mouse and touch work too.',
     settings: 'Settings', grid: 'Grid size', large: 'Large', compact: 'Compact', style: 'Card style', icon: 'Icon', banner: 'Banner',
     names: 'App names', shown: 'Shown', hidden: 'Hidden', theme: 'Background', oled: 'OLED black', graphite: 'Graphite', blue: 'Night blue',
     onScreen: 'Apps on screen', inputs: 'Inputs', connected: 'Connected', standby: 'Standby', none: 'No signal', antenna: 'Broadcast TV',
@@ -31,7 +33,7 @@ const catalog = [
 const state = {
   size: 'large', style: 'banner', names: 'shown', theme: 'oled',
   order: catalog.map((app) => app.name), chosen: new Set(catalog.slice(0, 12).map((app) => app.name)),
-  focus: { zone: 'grid', index: 0 }, panel: null, panelIndex: 0, moving: false,
+  focus: { zone: 'grid', index: 0 }, on: true, volume: 30, muted: false, panel: null, panelIndex: 0, moving: false,
 }
 
 const $ = (id) => document.getElementById(id)
@@ -134,7 +136,33 @@ function renderPanel() {
   if (focused) panel.scrollTop = focused.offsetTop - panel.clientHeight / 2
 }
 
+function renderRemote() {
+  for (const el of document.querySelectorAll('[data-label]')) {
+    el.setAttribute('aria-label', t(el.dataset.label))
+    el.title = t(el.dataset.label)
+  }
+  $('off').hidden = state.on
+}
+
+let osdTimer
+function volume(delta) {
+  if (delta) {
+    state.volume = Math.min(100, Math.max(0, state.volume + delta))
+    state.muted = false
+  } else state.muted = !state.muted
+  $('osd').textContent = state.muted ? `🔇 ${t('muted')}` : `🔊 ${state.volume}%`
+  $('osd').hidden = false
+  clearTimeout(osdTimer)
+  osdTimer = setTimeout(() => ($('osd').hidden = true), 1500)
+}
+
+function blink() {
+  $('led').classList.add('blink')
+  setTimeout(() => $('led').classList.remove('blink'), 120)
+}
+
 function render() {
+  renderRemote()
   $('tv').dataset.theme = state.theme
   renderGrid()
   renderPanel()
@@ -197,7 +225,17 @@ function startMove() {
 }
 
 function press(key) {
-  if (key === 'ArrowLeft') state.panel ? null : move(-1, 0)
+  blink()
+  if (key === 'Power') state.on = !state.on
+  if (!state.on || key === 'Power') return render()
+  if (key === 'VolumeUp') volume(5)
+  else if (key === 'VolumeDown') volume(-5)
+  else if (key === 'Mute') volume(0)
+  else if (key === 'Inputs' || key === 'Settings') {
+    const panel = key.toLowerCase()
+    if (state.panel === panel) state.panel = null
+    else openPanel(panel)
+  } else if (key === 'ArrowLeft') state.panel ? null : move(-1, 0)
   else if (key === 'ArrowRight') state.panel ? null : move(1, 0)
   else if (key === 'ArrowUp') move(0, -1)
   else if (key === 'ArrowDown') move(0, 1)
